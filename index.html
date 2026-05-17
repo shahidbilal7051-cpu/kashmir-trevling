@@ -1,0 +1,1306 @@
+html = '''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kashmir — Heaven on Earth | Shahid Bilal's Guide</title>
+<meta name="description" content="Kashmir travel guide by Shahid Bilal. Discover Dal Lake, Gulmarg, Pahalgam and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+/* ===================== RESET & TOKENS ===================== */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --ink:#1a1612;--warm:#f5f0e8;--cream:#faf7f2;--off:#f0ebe2;
+  --gold:#c9973b;--gold-l:#e8c97a;--gold-d:#a07828;
+  --pine:#2d4a35;--pine-l:#4a7a58;--pine-d:#1e3324;
+  --snow:#eef3f7;--muted:#7a7068;--border:rgba(26,22,18,0.12);
+  --shadow:0 4px 32px rgba(26,22,18,0.12);
+  --shadow-lg:0 16px 64px rgba(26,22,18,0.18);
+  --r:2px;
+}
+html{scroll-behavior:smooth;font-size:16px;}
+body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;}
+img{max-width:100%;display:block;}
+a{text-decoration:none;color:inherit;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;}
+
+/* ===================== SCROLLBAR ===================== */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--cream);}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px;}
+
+/* ===================== NAV ===================== */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 3rem;
+  background:rgba(250,247,242,0.92);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  transition:padding 0.3s,box-shadow 0.3s;
+}
+nav.scrolled{padding:0.7rem 3rem;box-shadow:var(--shadow);}
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;
+  letter-spacing:0.04em;color:var(--ink);display:flex;align-items:center;gap:0.4rem;
+}
+.nav-logo span{color:var(--gold);}
+.nav-logo-dot{width:6px;height:6px;background:var(--gold);border-radius:50%;animation:logoPulse 2s ease-in-out infinite;}
+@keyframes logoPulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.5;transform:scale(1.5);}}
+nav ul{list-style:none;display:flex;gap:0.3rem;align-items:center;}
+nav ul a{
+  font-size:0.78rem;font-weight:400;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--muted);padding:0.5rem 0.9rem;border-radius:var(--r);transition:all 0.2s;
+}
+nav ul a:hover{color:var(--ink);background:rgba(26,22,18,0.05);}
+nav ul a.nav-cta{
+  color:#fff!important;background:var(--pine);padding:0.55rem 1.3rem;
+  border-radius:var(--r);font-weight:500;
+}
+nav ul a.nav-cta:hover{background:var(--pine-l)!important;}
+.ham{
+  display:none;flex-direction:column;gap:5px;padding:6px;
+  border-radius:var(--r);transition:background 0.2s;
+}
+.ham:hover{background:rgba(26,22,18,0.06);}
+.ham span{display:block;width:22px;height:1.5px;background:var(--ink);border-radius:2px;transition:all 0.3s;}
+.ham.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+.ham.open span:nth-child(2){opacity:0;}
+.ham.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+.mob-menu{
+  display:none;position:fixed;top:0;left:0;right:0;bottom:0;
+  background:rgba(250,247,242,0.98);backdrop-filter:blur(20px);z-index:199;
+  flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;
+}
+.mob-menu.open{display:flex;}
+.mob-menu a{
+  font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:400;
+  color:var(--muted);letter-spacing:0.05em;transition:color 0.2s;
+}
+.mob-menu a:hover{color:var(--ink);}
+.mob-cta{
+  margin-top:1rem!important;font-size:0.9rem!important;font-family:'Outfit',sans-serif!important;
+  font-weight:500!important;letter-spacing:0.1em!important;text-transform:uppercase!important;
+  color:#fff!important;background:var(--pine)!important;
+  padding:0.9rem 2.5rem!important;border-radius:var(--r)!important;
+}
+
+/* ===================== LIVE CLOCK BADGE ===================== */
+.live-badge{
+  position:fixed;bottom:1.5rem;left:1.5rem;z-index:150;
+  background:rgba(250,247,242,0.95);backdrop-filter:blur(12px);
+  border:1px solid var(--border);border-radius:8px;
+  padding:0.6rem 1rem;display:flex;align-items:center;gap:0.6rem;
+  box-shadow:var(--shadow);font-size:0.75rem;
+}
+.live-dot{width:7px;height:7px;background:#22c55e;border-radius:50%;box-shadow:0 0 6px #22c55e;animation:livePulse 1.5s ease-in-out infinite;}
+@keyframes livePulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+#liveTime{font-weight:600;color:var(--ink);letter-spacing:0.04em;}
+#liveDate{color:var(--muted);font-size:0.7rem;margin-top:1px;}
+
+/* ===================== REVEAL ===================== */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity 0.75s ease,transform 0.75s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-left{opacity:0;transform:translateX(-32px);transition:opacity 0.75s ease,transform 0.75s ease;}
+.reveal-left.visible{opacity:1;transform:translateX(0);}
+.reveal-right{opacity:0;transform:translateX(32px);transition:opacity 0.75s ease,transform 0.75s ease;}
+.reveal-right.visible{opacity:1;transform:translateX(0);}
+[data-d="1"]{transition-delay:0.1s;}[data-d="2"]{transition-delay:0.2s;}
+[data-d="3"]{transition-delay:0.3s;}[data-d="4"]{transition-delay:0.4s;}
+[data-d="5"]{transition-delay:0.5s;}
+
+/* ===================== HERO ===================== */
+.hero{
+  height:100vh;min-height:600px;position:relative;
+  display:flex;align-items:flex-end;padding:0 3rem 5rem;overflow:hidden;
+  background:var(--ink);
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(to bottom,rgba(26,22,18,0.15) 0%,rgba(26,22,18,0.72) 100%),
+    url(https://media.cntraveler.com/photos/643d5d0a5722b1af03793a06/16:9/w_2560%2Cc_limit/Dal%2520Lake_GettyImages-1323846766.jpg) center/cover no-repeat;
+  animation:heroZoom 24s ease-in-out infinite alternate;
+}
+@keyframes heroZoom{from{transform:scale(1);}to{transform:scale(1.07);}}
+.hero-badge{
+  position:absolute;top:7rem;right:3rem;
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-size:0.85rem;
+  color:var(--gold-l);letter-spacing:0.12em;
+  writing-mode:vertical-rl;text-orientation:mixed;opacity:0.75;
+  display:flex;align-items:center;gap:0.5rem;
+}
+.hero-badge::before{content:'';width:1px;height:32px;background:rgba(232,201,122,0.5);}
+.hero-content{position:relative;z-index:2;max-width:740px;}
+.hero-eyebrow{
+  font-size:0.72rem;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--gold-l);margin-bottom:1.2rem;display:flex;align-items:center;gap:0.8rem;
+}
+.hero-eyebrow::before{content:'';display:block;width:32px;height:1px;background:var(--gold-l);}
+h1.hero-title{
+  font-family:'Cormorant Garamond',serif;font-size:clamp(3.2rem,6.5vw,5.8rem);
+  font-weight:300;line-height:1.04;color:#fff;margin-bottom:1.4rem;
+}
+h1.hero-title em{font-style:italic;color:var(--gold-l);}
+.hero-sub{
+  font-size:0.97rem;line-height:1.75;color:rgba(255,255,255,0.72);
+  max-width:500px;margin-bottom:2.5rem;
+}
+.hero-actions{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;}
+.btn-primary{
+  font-size:0.78rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--ink);background:var(--gold-l);padding:0.9rem 2.2rem;
+  border-radius:var(--r);transition:background 0.25s,transform 0.25s;
+}
+.btn-primary:hover{background:#fff;transform:translateY(-2px);}
+.btn-outline{
+  font-size:0.78rem;font-weight:400;letter-spacing:0.1em;text-transform:uppercase;
+  color:rgba(255,255,255,0.8);border:1px solid rgba(255,255,255,0.35);
+  padding:0.9rem 2rem;border-radius:var(--r);transition:all 0.25s;
+}
+.btn-outline:hover{border-color:rgba(255,255,255,0.8);color:#fff;transform:translateY(-2px);}
+.scroll-hint{
+  position:absolute;bottom:2.5rem;right:3rem;
+  display:flex;flex-direction:column;align-items:center;gap:0.4rem;
+  color:rgba(255,255,255,0.4);font-size:0.67rem;letter-spacing:0.14em;text-transform:uppercase;
+}
+.scroll-line{
+  width:1px;height:48px;
+  background:linear-gradient(to bottom,rgba(255,255,255,0.5),transparent);
+  animation:scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse{0%,100%{opacity:0.4;}50%{opacity:1;}}
+
+/* OWNER CARD ON HERO */
+.owner-hero-card{
+  position:absolute;top:50%;right:3rem;transform:translateY(-50%);
+  background:rgba(250,247,242,0.1);backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,0.2);border-radius:12px;
+  padding:1.4rem;text-align:center;max-width:200px;z-index:3;
+  box-shadow:0 8px 32px rgba(0,0,0,0.25);
+  animation:cardFloat 4s ease-in-out infinite;
+}
+@keyframes cardFloat{0%,100%{transform:translateY(-50%);}50%{transform:translateY(calc(-50% - 10px));}}
+.owner-hero-avatar{
+  width:80px;height:80px;border-radius:50%;object-fit:cover;object-position:top center;
+  margin:0 auto 0.8rem;border:3px solid var(--gold);
+}
+.owner-hero-name{
+  font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:600;
+  color:#fff;margin-bottom:0.2rem;
+}
+.owner-hero-title{font-size:0.68rem;color:var(--gold-l);letter-spacing:0.08em;text-transform:uppercase;}
+
+/* ===================== STAT BAR ===================== */
+.stat-bar{
+  background:var(--pine);padding:2rem 3rem;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;
+  border-bottom:3px solid var(--gold);
+}
+.stat-item{
+  display:flex;flex-direction:column;gap:0.3rem;
+  border-right:1px solid rgba(255,255,255,0.12);padding-right:1.5rem;
+}
+.stat-item:last-child{border-right:none;}
+.stat-number{
+  font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;
+  color:var(--gold-l);line-height:1;
+}
+.stat-label{font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.5);}
+
+/* ===================== SECTION BASE ===================== */
+section{padding:6rem 3rem;}
+.section-label{
+  font-size:0.7rem;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:0.8rem;display:flex;align-items:center;gap:0.6rem;
+}
+.section-label::before{content:'';width:24px;height:1px;background:var(--gold);}
+.section-title{
+  font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3.8vw,3.2rem);
+  font-weight:300;line-height:1.12;color:var(--ink);margin-bottom:1.4rem;
+}
+.section-title em{font-style:italic;color:var(--pine);}
+
+/* ===================== OWNER SECTION ===================== */
+.owner-section{
+  background:var(--off);padding:6rem 3rem;
+  border-top:3px solid var(--gold);border-bottom:1px solid var(--border);
+}
+.owner-inner{
+  max-width:1160px;margin:0 auto;
+  display:grid;grid-template-columns:380px 1fr;gap:5rem;align-items:center;
+}
+.owner-photo-wrap{position:relative;}
+.owner-photo{
+  width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top center;
+  border-radius:4px;display:block;box-shadow:var(--shadow-lg);
+}
+.owner-photo-tag{
+  position:absolute;bottom:-1.5rem;right:-1.5rem;
+  background:var(--pine);color:var(--gold-l);
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-size:0.9rem;
+  padding:0.9rem 1.4rem;border-radius:var(--r);letter-spacing:0.05em;
+  box-shadow:var(--shadow);
+}
+.owner-loc-badge{
+  position:absolute;top:1.5rem;left:-1.5rem;
+  background:rgba(250,247,242,0.95);backdrop-filter:blur(8px);
+  border:1px solid var(--border);border-radius:8px;padding:0.7rem 1rem;
+  display:flex;align-items:center;gap:0.5rem;box-shadow:var(--shadow);
+}
+.owner-loc-pin{font-size:1rem;}
+.owner-loc-text{font-size:0.72rem;font-weight:600;color:var(--ink);letter-spacing:0.04em;}
+.owner-info{}
+.owner-name{
+  font-family:'Cormorant Garamond',serif;font-size:clamp(2.5rem,5vw,4rem);
+  font-weight:300;line-height:1.05;color:var(--ink);margin-bottom:0.5rem;
+}
+.owner-name strong{font-weight:600;color:var(--pine);}
+.owner-tagline{
+  font-size:0.78rem;font-weight:500;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:2rem;display:flex;align-items:center;gap:0.6rem;
+}
+.owner-tagline::before{content:'';width:24px;height:1px;background:var(--gold);}
+.owner-bio{font-size:0.96rem;line-height:1.85;color:var(--muted);margin-bottom:1.5rem;}
+.owner-bio strong{color:var(--ink);font-weight:500;}
+.owner-facts{
+  display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:2rem 0;
+}
+.owner-fact{
+  background:var(--cream);border:1px solid var(--border);border-radius:var(--r);
+  padding:1.2rem 1.5rem;transition:border-color 0.25s,box-shadow 0.25s;
+}
+.owner-fact:hover{border-color:rgba(201,151,59,0.4);box-shadow:0 4px 20px rgba(201,151,59,0.1);}
+.owner-fact-icon{font-size:1.5rem;margin-bottom:0.5rem;}
+.owner-fact-label{font-size:0.65rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:0.2rem;}
+.owner-fact-value{font-size:0.9rem;font-weight:500;color:var(--ink);}
+.owner-contact-row{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem;}
+.owner-contact-btn{
+  display:inline-flex;align-items:center;gap:0.6rem;
+  padding:0.8rem 1.4rem;border-radius:var(--r);font-size:0.8rem;font-weight:500;
+  letter-spacing:0.05em;transition:all 0.25s;
+}
+.owner-contact-btn.pine{background:var(--pine);color:#fff;}
+.owner-contact-btn.pine:hover{background:var(--pine-l);transform:translateY(-2px);}
+.owner-contact-btn.gold{background:var(--gold);color:var(--ink);}
+.owner-contact-btn.gold:hover{background:var(--gold-l);transform:translateY(-2px);}
+.owner-contact-btn.border{border:1px solid var(--border);color:var(--muted);}
+.owner-contact-btn.border:hover{border-color:var(--ink);color:var(--ink);transform:translateY(-2px);}
+
+/* ===================== ABOUT ===================== */
+.about{
+  background:var(--cream);
+  display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;
+}
+.about-text p{font-size:0.96rem;line-height:1.85;color:var(--muted);margin-bottom:1.2rem;}
+.about-text blockquote{
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.5rem;font-weight:300;
+  color:var(--pine);border-left:2px solid var(--gold);padding-left:1.2rem;
+  margin:2rem 0;line-height:1.5;
+}
+.about-visual{position:relative;}
+.about-img-main{width:100%;height:520px;object-fit:cover;border-radius:var(--r);display:block;box-shadow:var(--shadow-lg);}
+.about-img-accent{
+  position:absolute;bottom:-2rem;left:-2rem;width:200px;height:150px;
+  object-fit:cover;border-radius:var(--r);border:5px solid var(--cream);box-shadow:var(--shadow);
+}
+.about-tag{
+  position:absolute;top:1.5rem;right:-1.5rem;
+  background:var(--pine);color:var(--gold-l);
+  font-family:'Cormorant Garamond',serif;font-style:italic;font-size:0.9rem;
+  padding:0.8rem 1.2rem;writing-mode:vertical-rl;letter-spacing:0.05em;
+  border-radius:var(--r);
+}
+
+/* ===================== DESTINATIONS ===================== */
+.destinations{background:var(--warm);}
+.dest-intro{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;gap:2rem;flex-wrap:wrap;}
+.dest-intro-text{max-width:500px;}
+.dest-intro p{font-size:0.95rem;line-height:1.75;color:var(--muted);margin-top:1rem;}
+.dest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.dest-card{position:relative;overflow:hidden;border-radius:var(--r);cursor:pointer;}
+.dest-card:first-child{grid-row:span 2;}
+.dest-card img{
+  width:100%;height:100%;min-height:220px;object-fit:cover;display:block;
+  transition:transform 0.65s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.dest-card:first-child img{min-height:480px;}
+.dest-card:hover img{transform:scale(1.06);}
+.dest-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(26,22,18,0.88) 0%,rgba(26,22,18,0.08) 55%);
+  display:flex;flex-direction:column;justify-content:flex-end;padding:1.5rem;
+}
+.dest-tag{font-size:0.66rem;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold-l);margin-bottom:0.4rem;}
+.dest-name{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:400;color:#fff;line-height:1.1;margin-bottom:0.5rem;}
+.dest-card:not(:first-child) .dest-name{font-size:1.2rem;}
+.dest-desc{font-size:0.81rem;color:rgba(255,255,255,0.68);line-height:1.6;}
+
+/* ===================== EXPERIENCES ===================== */
+.experiences{background:var(--cream);}
+.exp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:3rem;border:1px solid var(--border);}
+.exp-item{
+  padding:2.5rem 2rem;border-right:1px solid var(--border);border-bottom:1px solid var(--border);
+  transition:background 0.25s;
+}
+.exp-item:hover{background:var(--warm);}
+.exp-icon{font-size:1.8rem;margin-bottom:1.2rem;display:block;}
+.exp-name{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:400;color:var(--ink);margin-bottom:0.6rem;}
+.exp-desc{font-size:0.83rem;line-height:1.75;color:var(--muted);}
+
+/* ===================== SEASONS ===================== */
+.seasons{background:var(--ink);}
+.seasons .section-label{color:var(--gold-l);}
+.seasons .section-label::before{background:var(--gold-l);}
+.seasons .section-title{color:#fff;}
+.seasons .section-title em{color:var(--gold-l);}
+.season-tabs{display:flex;border-bottom:1px solid rgba(255,255,255,0.12);margin:2.5rem 0;flex-wrap:wrap;}
+.season-tab{
+  font-size:0.78rem;font-weight:400;letter-spacing:0.1em;text-transform:uppercase;
+  color:rgba(255,255,255,0.4);padding:0.8rem 2rem;cursor:pointer;
+  border-bottom:2px solid transparent;transition:all 0.25s;background:none;
+}
+.season-tab:hover{color:rgba(255,255,255,0.75);}
+.season-tab.active{color:var(--gold-l);border-bottom-color:var(--gold);}
+.season-content{display:none;}
+.season-content.active{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;}
+.season-img{width:100%;height:400px;object-fit:cover;border-radius:var(--r);}
+.season-info h3{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;color:#fff;margin-bottom:1rem;}
+.season-info p{font-size:0.93rem;line-height:1.82;color:rgba(255,255,255,0.58);margin-bottom:1.5rem;}
+.season-highlights{list-style:none;display:flex;flex-direction:column;gap:0.6rem;}
+.season-highlights li{font-size:0.86rem;color:rgba(255,255,255,0.5);padding-left:1.2rem;position:relative;}
+.season-highlights li::before{content:'→';position:absolute;left:0;color:var(--gold);}
+.season-temp{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);
+  border-radius:var(--r);padding:0.5rem 1rem;font-size:0.8rem;color:rgba(255,255,255,0.55);
+  margin-top:1.5rem;
+}
+.season-temp strong{color:var(--gold-l);}
+
+/* ===================== CUISINE ===================== */
+.cuisine{background:var(--warm);}
+.food-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3rem;}
+.food-card{background:var(--cream);border-radius:var(--r);overflow:hidden;border:1px solid var(--border);transition:box-shadow 0.25s,transform 0.25s;}
+.food-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-4px);}
+.food-card img{width:100%;height:200px;object-fit:cover;display:block;}
+.food-info{padding:1.5rem;}
+.food-name{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:400;color:var(--ink);margin-bottom:0.5rem;}
+.food-desc{font-size:0.83rem;line-height:1.72;color:var(--muted);}
+
+/* ===================== GALLERY ===================== */
+.gallery{background:var(--cream);}
+.gallery-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:12px;
+  margin-top:3rem;
+}
+.gallery-grid .g-item{position:relative;overflow:hidden;border-radius:var(--r);cursor:pointer;}
+.gallery-grid .g-item:nth-child(1){grid-column:span 2;grid-row:span 2;}
+.gallery-grid .g-item:nth-child(4){grid-column:span 2;}
+.gallery-grid .g-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.55s ease;}
+.gallery-grid .g-item:hover img{transform:scale(1.07);}
+.g-item-ov{
+  position:absolute;inset:0;background:linear-gradient(to top,rgba(26,22,18,0.75),transparent 50%);
+  opacity:0;transition:opacity 0.3s;display:flex;align-items:flex-end;padding:1rem;
+}
+.g-item:hover .g-item-ov{opacity:1;}
+.g-item-lbl{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:#fff;font-style:italic;}
+
+/* ===================== TIPS ===================== */
+.tips{background:var(--pine);}
+.tips .section-label{color:var(--gold-l);}
+.tips .section-label::before{background:var(--gold-l);}
+.tips .section-title{color:#fff;}
+.tips .section-title em{color:var(--gold-l);}
+.tips-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
+.tip-card{
+  background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.1);
+  border-radius:var(--r);padding:2rem;transition:background 0.25s,border-color 0.25s;
+}
+.tip-card:hover{background:rgba(255,255,255,0.1);border-color:rgba(232,201,122,0.3);}
+.tip-number{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;color:rgba(255,255,255,0.1);line-height:1;margin-bottom:1rem;}
+.tip-title{font-size:0.78rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold-l);margin-bottom:0.6rem;}
+.tip-body{font-size:0.86rem;line-height:1.78;color:rgba(255,255,255,0.52);}
+
+/* ===================== CONTACT PAGE ===================== */
+.contact-section{background:var(--cream);}
+.contact-inner{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;}
+.contact-info{}
+.contact-info .section-title{margin-bottom:1rem;}
+.contact-intro{font-size:0.96rem;line-height:1.8;color:var(--muted);margin-bottom:2.5rem;}
+.contact-cards{display:flex;flex-direction:column;gap:1rem;margin-bottom:2.5rem;}
+.contact-card{
+  display:flex;align-items:flex-start;gap:1.2rem;padding:1.4rem 1.6rem;
+  background:var(--off);border:1px solid var(--border);border-radius:var(--r);
+  transition:border-color 0.25s,box-shadow 0.25s;
+}
+.contact-card:hover{border-color:rgba(201,151,59,0.4);box-shadow:0 4px 20px rgba(201,151,59,0.08);}
+.contact-card-icon{
+  width:44px;height:44px;background:var(--pine);border-radius:var(--r);
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;
+}
+.contact-card-label{font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:0.3rem;}
+.contact-card-value{font-size:0.96rem;font-weight:500;color:var(--ink);}
+.contact-card-value a{color:var(--pine);text-decoration:underline;text-decoration-color:rgba(45,74,53,0.3);}
+.contact-card-value a:hover{text-decoration-color:var(--pine);}
+.contact-social-row{display:flex;gap:0.8rem;}
+.social-btn{
+  width:42px;height:42px;border-radius:var(--r);background:var(--off);
+  border:1px solid var(--border);display:flex;align-items:center;justify-content:center;
+  font-size:1rem;transition:all 0.25s;
+}
+.social-btn:hover{background:var(--pine);border-color:var(--pine);color:#fff;transform:translateY(-2px);}
+/* CONTACT FORM */
+.contact-form-box{
+  background:var(--off);border:1px solid var(--border);border-radius:4px;
+  padding:2.5rem;box-shadow:var(--shadow);
+}
+.contact-form-box h3{
+  font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:400;
+  color:var(--ink);margin-bottom:0.5rem;
+}
+.contact-form-box .form-sub{font-size:0.85rem;color:var(--muted);margin-bottom:2rem;line-height:1.6;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.form-group{display:flex;flex-direction:column;gap:0.4rem;margin-bottom:1.2rem;}
+.form-group label{font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);font-weight:500;}
+.form-group input,.form-group select,.form-group textarea{
+  background:#fff;border:1px solid var(--border);border-radius:var(--r);
+  padding:0.85rem 1rem;font-family:'Outfit',sans-serif;font-size:0.9rem;
+  color:var(--ink);outline:none;transition:border-color 0.25s,box-shadow 0.25s;
+  width:100%;
+}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{
+  border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,151,59,0.12);
+}
+.form-group textarea{resize:vertical;min-height:110px;}
+.form-group input::placeholder,.form-group textarea::placeholder{color:rgba(122,112,104,0.6);}
+.form-submit{
+  width:100%;padding:1rem;border-radius:var(--r);
+  background:var(--pine);color:#fff;font-size:0.82rem;font-weight:500;
+  letter-spacing:0.1em;text-transform:uppercase;transition:all 0.25s;
+  border:none;cursor:pointer;font-family:'Outfit',sans-serif;
+}
+.form-submit:hover{background:var(--pine-l);transform:translateY(-2px);box-shadow:0 8px 24px rgba(45,74,53,0.25);}
+.form-note{font-size:0.75rem;color:var(--muted);text-align:center;margin-top:1rem;}
+/* SUCCESS STATE */
+.form-success{
+  display:none;text-align:center;padding:3rem 2rem;
+}
+.form-success-icon{font-size:3rem;margin-bottom:1rem;}
+.form-success h4{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--pine);margin-bottom:0.5rem;}
+.form-success p{font-size:0.9rem;color:var(--muted);line-height:1.7;}
+
+/* ===================== CTA ===================== */
+.cta{
+  background:var(--warm);text-align:center;padding:8rem 3rem;
+  position:relative;overflow:hidden;
+}
+.cta::before{
+  content:'Kashmir';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  font-family:'Cormorant Garamond',serif;font-size:18vw;font-weight:300;
+  color:rgba(26,22,18,0.04);white-space:nowrap;pointer-events:none;line-height:1;
+}
+.cta-inner{position:relative;z-index:2;max-width:600px;margin:0 auto;}
+.cta .section-title{margin-bottom:1.2rem;}
+.cta p{font-size:0.97rem;line-height:1.82;color:var(--muted);margin-bottom:2.5rem;}
+.cta-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.btn-gold{
+  font-size:0.78rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--ink);background:var(--gold);padding:1rem 2.5rem;border-radius:var(--r);
+  transition:all 0.25s;
+}
+.btn-gold:hover{background:var(--gold-l);transform:translateY(-2px);box-shadow:0 8px 24px rgba(201,151,59,0.3);}
+.btn-pine{
+  font-size:0.78rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;
+  color:#fff;background:var(--pine);padding:1rem 2.5rem;border-radius:var(--r);
+  transition:all 0.25s;
+}
+.btn-pine:hover{background:var(--pine-l);transform:translateY(-2px);}
+
+/* ===================== FOOTER ===================== */
+footer{
+  background:var(--ink);color:rgba(255,255,255,0.4);
+  padding:4rem 3rem 2.5rem;
+}
+.footer-top{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;
+  padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,0.08);
+  margin-bottom:2rem;
+}
+.footer-brand p{font-size:0.83rem;line-height:1.8;color:rgba(255,255,255,0.38);margin-top:1rem;max-width:280px;}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:rgba(255,255,255,0.7);font-weight:400;}
+.footer-logo span{color:var(--gold);}
+.footer-col h4{font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(255,255,255,0.45);margin-bottom:1.2rem;font-weight:500;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:0.6rem;}
+.footer-col li a{font-size:0.83rem;color:rgba(255,255,255,0.35);transition:color 0.2s;}
+.footer-col li a:hover{color:var(--gold-l);}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.footer-copy{font-size:0.75rem;color:rgba(255,255,255,0.25);}
+.footer-links{display:flex;gap:1.5rem;}
+.footer-links a{font-size:0.75rem;color:rgba(255,255,255,0.25);transition:color 0.2s;}
+.footer-links a:hover{color:rgba(255,255,255,0.6);}
+
+/* ===================== RESPONSIVE ===================== */
+@media(max-width:1100px){
+  .owner-inner{grid-template-columns:300px 1fr;gap:3.5rem;}
+  .footer-top{grid-template-columns:1fr 1fr;gap:2rem;}
+}
+@media(max-width:900px){
+  nav ul{display:none;}
+  .ham{display:flex;}
+  .owner-hero-card{display:none;}
+  .hero{padding:0 1.5rem 4rem;}
+  .hero-badge{right:1.5rem;}
+  .scroll-hint{right:1.5rem;}
+  section{padding:4rem 1.5rem;}
+  .owner-inner{grid-template-columns:1fr;gap:2.5rem;}
+  .owner-photo{aspect-ratio:4/3;height:340px;width:100%;}
+  .owner-photo-tag{bottom:1rem;right:1rem;}
+  .owner-loc-badge{top:1rem;left:1rem;}
+  .owner-facts{grid-template-columns:1fr 1fr;}
+  .about{grid-template-columns:1fr;gap:2.5rem;}
+  .about-visual{order:-1;}
+  .about-img-main{height:320px;}
+  .about-img-accent{display:none;}
+  .about-tag{display:none;}
+  .dest-grid{grid-template-columns:1fr 1fr;}
+  .dest-card:first-child{grid-row:span 1;grid-column:span 2;}
+  .exp-grid{grid-template-columns:1fr 1fr;}
+  .season-content.active{grid-template-columns:1fr;gap:2rem;}
+  .season-img{height:280px;}
+  .food-grid{grid-template-columns:1fr 1fr;}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-auto-rows:180px;}
+  .gallery-grid .g-item:nth-child(1){grid-column:span 2;grid-row:span 1;}
+  .gallery-grid .g-item:nth-child(4){grid-column:span 2;}
+  .tips-grid{grid-template-columns:1fr 1fr;}
+  .stat-bar{grid-template-columns:1fr 1fr;padding:1.5rem;}
+  .contact-inner{grid-template-columns:1fr;gap:3rem;}
+  nav{padding:1rem 1.5rem;}
+  nav.scrolled{padding:0.7rem 1.5rem;}
+  .footer-top{grid-template-columns:1fr 1fr;}
+  .live-badge{bottom:1rem;left:1rem;}
+  .form-row{grid-template-columns:1fr;}
+}
+@media(max-width:600px){
+  .exp-grid{grid-template-columns:1fr;}
+  .food-grid{grid-template-columns:1fr;}
+  .tips-grid{grid-template-columns:1fr;}
+  .gallery-grid{grid-template-columns:1fr;}
+  .gallery-grid .g-item:nth-child(1){grid-column:span 1;}
+  .gallery-grid .g-item:nth-child(4){grid-column:span 1;}
+  .dest-grid{grid-template-columns:1fr;}
+  .dest-card:first-child{grid-column:span 1;}
+  .stat-bar{grid-template-columns:1fr 1fr;padding:1.2rem;}
+  .stat-number{font-size:1.7rem;}
+  h1.hero-title{font-size:2.8rem;}
+  .owner-facts{grid-template-columns:1fr;}
+  .cta{padding:5rem 1.5rem;}
+  .footer-top{grid-template-columns:1fr;}
+  footer{padding:3rem 1.5rem 2rem;}
+  .hero-actions{flex-direction:column;align-items:flex-start;}
+  .cta-actions{flex-direction:column;align-items:center;}
+  .contact-form-box{padding:1.5rem;}
+}
+@media(min-width:1400px){
+  .hero{padding:0 5rem 6rem;}
+  section{padding:7rem 5rem;}
+  .contact-inner{max-width:1300px;}
+}
+</style>
+</head>
+<body>
+
+<!-- LIVE CLOCK -->
+<div class="live-badge">
+  <div class="live-dot"></div>
+  <div>
+    <div id="liveTime">--:-- --</div>
+    <div id="liveDate">Kashmir, J&K</div>
+  </div>
+</div>
+
+<!-- MOBILE MENU -->
+<div class="mob-menu" id="mobMenu">
+  <a href="#hero" onclick="closeMob()">Home</a>
+  <a href="#owner" onclick="closeMob()">Your Guide</a>
+  <a href="#destinations" onclick="closeMob()">Destinations</a>
+  <a href="#experiences" onclick="closeMob()">Experiences</a>
+  <a href="#seasons" onclick="closeMob()">Best Time</a>
+  <a href="#cuisine" onclick="closeMob()">Cuisine</a>
+  <a href="#gallery" onclick="closeMob()">Gallery</a>
+  <a href="#tips" onclick="closeMob()">Travel Tips</a>
+  <a href="#contact" onclick="closeMob()" class="mob-cta">Plan Your Trip</a>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#hero" class="nav-logo">
+    <div class="nav-logo-dot"></div>
+    Kash<span>mir</span>
+  </a>
+  <ul>
+    <li><a href="#owner">Your Guide</a></li>
+    <li><a href="#destinations">Destinations</a></li>
+    <li><a href="#experiences">Experiences</a></li>
+    <li><a href="#seasons">Best Time</a></li>
+    <li><a href="#cuisine">Cuisine</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#tips">Travel Tips</a></li>
+    <li><a href="#contact" class="nav-cta">Plan Trip</a></li>
+  </ul>
+  <button class="ham" id="ham" onclick="toggleMob()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-badge">35°N · 75°E · Jammu & Kashmir</div>
+
+  <!-- OWNER FLOATING CARD -->
+  <div class="owner-hero-card">
+    <img class="owner-hero-avatar" src="''' + photo_src + '''" alt="Shahid Bilal">
+    <div class="owner-hero-name">Shahid Bilal</div>
+    <div class="owner-hero-title">Your Kashmir Guide</div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Heaven on Earth · Your Expert Guide</div>
+    <h1 class="hero-title">
+      Where every valley<br>tells a <em>story</em>
+    </h1>
+    <p class="hero-sub">
+      Glacial lakes, saffron fields, Mughal gardens, and the warmest hospitality —
+      Kashmir is not merely a destination. It is a feeling you carry forever.
+      Let <strong style="color:var(--gold-l)">Shahid Bilal</strong> show you the real Kashmir.
+    </p>
+    <div class="hero-actions">
+      <a href="#destinations" class="btn-primary">Explore Kashmir</a>
+      <a href="#contact" class="btn-outline">Plan Your Trip</a>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- STAT BAR -->
+<div class="stat-bar">
+  <div class="stat-item">
+    <span class="stat-number">3,500+</span>
+    <span class="stat-label">Years of history</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">6</span>
+    <span class="stat-label">UNESCO sites nearby</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">5,400m</span>
+    <span class="stat-label">Highest trekking peaks</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">Apr–Oct</span>
+    <span class="stat-label">Prime travel season</span>
+  </div>
+</div>
+
+<!-- ==================== OWNER SECTION ==================== -->
+<section class="owner-section" id="owner">
+  <div class="owner-inner">
+    <div class="owner-photo-wrap reveal-left">
+      <img class="owner-photo" src="''' + photo_src + '''" alt="Shahid Bilal in Gulmarg Kashmir">
+      <div class="owner-photo-tag">Gulmarg · Kashmir</div>
+      <div class="owner-loc-badge">
+        <span class="owner-loc-pin">📍</span>
+        <span class="owner-loc-text">Pampore, Kashmir</span>
+      </div>
+    </div>
+    <div class="owner-info reveal-right">
+      <div class="section-label">Your Expert Guide</div>
+      <h2 class="owner-name">
+        <strong>Shahid Bilal</strong><br>
+        <span style="font-family:\'Cormorant Garamond\',serif;font-style:italic;font-size:0.6em;font-weight:300;color:var(--muted);">Kashmir's storyteller</span>
+      </h2>
+      <div class="owner-tagline">Kashmir Travel Expert · Pampore, J&K</div>
+      <p class="owner-bio">
+        Born and raised in the <strong>heart of Kashmir</strong>, Shahid Bilal has spent a lifetime
+        exploring every corner of this paradise — from the golden saffron fields of <strong>Pampore</strong>
+        to the snow-capped peaks of <strong>Gulmarg</strong> and the serene houseboats of <strong>Dal Lake</strong>.
+      </p>
+      <p class="owner-bio">
+        As a <strong>local Kashmir guide and travel expert</strong>, Shahid believes the real Kashmir
+        is found not in tourist pamphlets but in early morning shikara rides, conversations with
+        walnut craftsmen, and the silence of a high-altitude meadow at dusk. He brings that authentic
+        experience to every trip he curates.
+      </p>
+      <div class="owner-facts">
+        <div class="owner-fact">
+          <div class="owner-fact-icon">🏔️</div>
+          <div class="owner-fact-label">Expertise</div>
+          <div class="owner-fact-value">Kashmir Valley & High-Altitude Treks</div>
+        </div>
+        <div class="owner-fact">
+          <div class="owner-fact-icon">📍</div>
+          <div class="owner-fact-label">Based In</div>
+          <div class="owner-fact-value">Pampore, Pulwama, J&K</div>
+        </div>
+        <div class="owner-fact">
+          <div class="owner-fact-icon">🌸</div>
+          <div class="owner-fact-label">Favourite Season</div>
+          <div class="owner-fact-value">Autumn — Saffron &amp; Chinar Colours</div>
+        </div>
+        <div class="owner-fact">
+          <div class="owner-fact-icon">🗣️</div>
+          <div class="owner-fact-label">Languages</div>
+          <div class="owner-fact-value">Kashmiri · Urdu · Hindi · English</div>
+        </div>
+      </div>
+      <div class="owner-contact-row">
+        <a href="tel:+917051695531" class="owner-contact-btn pine">
+          📞 +91 70516 95531
+        </a>
+        <a href="mailto:shahidbilal5086@gmail.com" class="owner-contact-btn gold">
+          ✉️ Send Email
+        </a>
+        <a href="#contact" class="owner-contact-btn border">
+          📋 Plan My Trip
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ABOUT ==================== -->
+<section class="about reveal" id="about">
+  <div class="about-text">
+    <div class="section-label">About Kashmir</div>
+    <h2 class="section-title">The <em>paradise</em><br>of the East</h2>
+    <blockquote>"If there is a paradise on earth, it is here, it is here, it is here."<br>— Emperor Jahangir</blockquote>
+    <p>Nestled in the lap of the western Himalayas, the Kashmir Valley stretches across 135 km of breathtaking terrain — from its shimmering Dal Lake to the snow-draped peaks of the Great Himalayan Range.</p>
+    <p>For centuries, poets, emperors, and wanderers have been drawn to its ineffable beauty. The valley's culture is a rare tapestry woven from Sufi traditions, ancient Hindu spirituality, and a profound connection to the land.</p>
+    <p>Beyond the famous sights lies a living culture — master craftspeople carving walnut wood, women spinning pashmina by lamplight, cooks perfecting the ancient Wazwan feast. Kashmir rewards those who slow down.</p>
+  </div>
+  <div class="about-visual">
+    <img class="about-img-main" src="https://images.unsplash.com/photo-1600100397608-4da7e0b9ef57?w=800&q=80" alt="Dal Lake with shikaras">
+    <img class="about-img-accent" src="https://images.unsplash.com/photo-1591017403286-fd8493524e1e?w=400&q=80" alt="Saffron fields">
+    <div class="about-tag">Dal Lake · Srinagar</div>
+  </div>
+</section>
+
+<!-- ==================== DESTINATIONS ==================== -->
+<section class="destinations reveal" id="destinations">
+  <div class="dest-intro">
+    <div class="dest-intro-text">
+      <div class="section-label">Must-Visit Places</div>
+      <h2 class="section-title">Kashmir's <em>crown jewels</em></h2>
+      <p>From the serene Dal Lake to the meadows of Gulmarg, each corner of Kashmir holds a different kind of wonder.</p>
+    </div>
+    <a href="#contact" class="btn-gold">Plan Your Visit</a>
+  </div>
+  <div class="dest-grid">
+    <div class="dest-card">
+      <img src="https://images.unsplash.com/photo-1583417267826-aebc4d1542e1?w=800&q=80" alt="Dal Lake Srinagar">
+      <div class="dest-overlay">
+        <span class="dest-tag">City · Lake</span>
+        <h3 class="dest-name">Dal Lake, Srinagar</h3>
+        <p class="dest-desc">Float on a shikara, stay in a houseboat, or stroll the old Mughal bazaars as the mountains mirror themselves in still water.</p>
+      </div>
+    </div>
+    <div class="dest-card">
+      <img src="https://images.unsplash.com/photo-1634652609427-c044e7a7f7cc?w=800&q=80" alt="Gulmarg meadows">
+      <div class="dest-overlay">
+        <span class="dest-tag">Alpine · Ski</span>
+        <h3 class="dest-name">Gulmarg</h3>
+        <p class="dest-desc">Asia's finest ski resort; in summer, a wildflower meadow at 2,690m with a gondola ride to the snow line.</p>
+      </div>
+    </div>
+    <div class="dest-card">
+      <img src="https://images.unsplash.com/photo-1626516010137-0c6f9d44cc04?w=800&q=80" alt="Pahalgam valley">
+      <div class="dest-overlay">
+        <span class="dest-tag">Valley · Trek</span>
+        <h3 class="dest-name">Pahalgam</h3>
+        <p class="dest-desc">The Valley of Shepherds, where the Lidder River carves through pine forests and verdant meadows.</p>
+      </div>
+    </div>
+    <div class="dest-card">
+      <img src="https://images.unsplash.com/photo-1602537745501-0c52e5cbf6b5?w=800&q=80" alt="Sonamarg glacier">
+      <div class="dest-overlay">
+        <span class="dest-tag">Glacier · Alpine</span>
+        <h3 class="dest-name">Sonamarg</h3>
+        <p class="dest-desc">The Meadow of Gold — gateway to the Thajiwas Glacier and dramatic high-altitude scenery.</p>
+      </div>
+    </div>
+    <div class="dest-card">
+      <img src="https://images.unsplash.com/photo-1597589827317-4c6d6e0f90b7?w=800&q=80" alt="Mughal garden Kashmir">
+      <div class="dest-overlay">
+        <span class="dest-tag">Garden · Heritage</span>
+        <h3 class="dest-name">Mughal Gardens</h3>
+        <p class="dest-desc">Shalimar Bagh, Nishat Bagh, and Chashme Shahi — three masterpieces of Mughal landscape design.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== EXPERIENCES ==================== -->
+<section class="experiences reveal" id="experiences">
+  <div class="section-label">What to Do</div>
+  <h2 class="section-title">Experiences that <em>stay with you</em></h2>
+  <div class="exp-grid">
+    <div class="exp-item"><span class="exp-icon">🛶</span><h3 class="exp-name">Shikara Ride</h3><p class="exp-desc">Glide across Dal Lake at sunrise in a decorated shikara. Visit the floating vegetable market, lotus gardens, and ancient shrines.</p></div>
+    <div class="exp-item"><span class="exp-icon">🏠</span><h3 class="exp-name">Houseboat Stay</h3><p class="exp-desc">Spend nights on a carved cedar houseboat rocked by the lake's gentle rhythm, featuring exquisite Kashmiri woodwork and hand-knotted carpets.</p></div>
+    <div class="exp-item"><span class="exp-icon">🏔️</span><h3 class="exp-name">High-Altitude Trekking</h3><p class="exp-desc">From the Great Lakes Trek to the Tarsar–Marsar route, Kashmir offers spectacular alpine trekking through meadows and glacial lakes.</p></div>
+    <div class="exp-item"><span class="exp-icon">⛷️</span><h3 class="exp-name">Skiing in Gulmarg</h3><p class="exp-desc">December through March, Gulmarg transforms into a world-class ski destination with powder snow and a high-altitude gondola.</p></div>
+    <div class="exp-item"><span class="exp-icon">🧵</span><h3 class="exp-name">Craft Workshops</h3><p class="exp-desc">Learn papier-mâché painting, watch a carpet being woven on a traditional loom, or visit a pashmina weaver — 500 years of tradition.</p></div>
+    <div class="exp-item"><span class="exp-icon">🌸</span><h3 class="exp-name">Tulip Festival Tours</h3><p class="exp-desc">Spring brings the Tulip Festival at Asia's largest tulip garden — over 1.5 million blooms against a Zabarwan mountain backdrop.</p></div>
+    <div class="exp-item"><span class="exp-icon">🍽️</span><h3 class="exp-name">Wazwan Feast</h3><p class="exp-desc">A traditional Kashmiri banquet of 36 courses centred on slow-cooked lamb — sharing a Wazwan with a local family is profound.</p></div>
+    <div class="exp-item"><span class="exp-icon">🕌</span><h3 class="exp-name">Sufi Shrines</h3><p class="exp-desc">Visit Hazratbal Mosque, Jama Masjid, and Kashmir's great Sufi shrines — living centres of devotion, music, and spiritual heritage.</p></div>
+  </div>
+</section>
+
+<!-- ==================== SEASONS ==================== -->
+<section class="seasons reveal" id="seasons">
+  <div class="section-label">Plan Your Visit</div>
+  <h2 class="section-title">Kashmir through <em>four seasons</em></h2>
+  <div class="season-tabs">
+    <button class="season-tab active" onclick="showSeason(\'spring\',this)">🌸 Spring</button>
+    <button class="season-tab" onclick="showSeason(\'summer\',this)">☀️ Summer</button>
+    <button class="season-tab" onclick="showSeason(\'autumn\',this)">🍂 Autumn</button>
+    <button class="season-tab" onclick="showSeason(\'winter\',this)">❄️ Winter</button>
+  </div>
+  <div id="spring" class="season-content active">
+    <img class="season-img" src="https://images.unsplash.com/photo-1605640840605-14ac1855827b?w=800&q=80" alt="Kashmir spring">
+    <div class="season-info">
+      <h3>Spring — March to May</h3>
+      <p>Kashmir awakens with dramatic beauty. Cherry blossoms blanket Srinagar, the famous Tulip Garden erupts into colour, and mustard fields turn the valley floors gold.</p>
+      <ul class="season-highlights">
+        <li>Asia's largest tulip garden in full bloom</li>
+        <li>Almond and cherry blossom trees across Srinagar</li>
+        <li>Excellent trekking as lower passes open</li>
+        <li>Mild temperatures, occasional rainfall</li>
+      </ul>
+      <div class="season-temp"><strong>8–22°C</strong> · Ideal for sightseeing and gardens</div>
+    </div>
+  </div>
+  <div id="summer" class="season-content">
+    <img class="season-img" src="https://images.unsplash.com/photo-1591017403286-fd8493524e1e?w=800&q=80" alt="Kashmir summer">
+    <div class="season-info">
+      <h3>Summer — June to August</h3>
+      <p>Peak season in the valley — all routes are open, skies are mostly clear, and the meadows of Gulmarg and Pahalgam are at their most lush and inviting.</p>
+      <ul class="season-highlights">
+        <li>All high-altitude treks accessible</li>
+        <li>Sonamarg and Gulmarg gondola fully open</li>
+        <li>Comfortable evenings on the houseboat deck</li>
+        <li>Peak tourist season — book well in advance</li>
+      </ul>
+      <div class="season-temp"><strong>15–30°C</strong> · Best all-round conditions</div>
+    </div>
+  </div>
+  <div id="autumn" class="season-content">
+    <img class="season-img" src="https://images.unsplash.com/photo-1600100397608-4da7e0b9ef57?w=800&q=80" alt="Kashmir autumn">
+    <div class="season-info">
+      <h3>Autumn — September to November</h3>
+      <p>Many consider autumn the valley's most magnificent season. Chinar trees ignite in amber and crimson, saffron blooms purple across Pampore.</p>
+      <ul class="season-highlights">
+        <li>Saffron harvest — most beautiful time in Pampore</li>
+        <li>Chinar trees in spectacular full colour</li>
+        <li>Apple and walnut harvesting season</li>
+        <li>Fewer tourists, better prices</li>
+      </ul>
+      <div class="season-temp"><strong>5–20°C</strong> · Best for photography and colour</div>
+    </div>
+  </div>
+  <div id="winter" class="season-content">
+    <img class="season-img" src="https://images.unsplash.com/photo-1634652609427-c044e7a7f7cc?w=800&q=80" alt="Kashmir winter">
+    <div class="season-info">
+      <h3>Winter — December to February</h3>
+      <p>A transformed valley: silent, white, and achingly beautiful. Gulmarg receives heavy snowfall and becomes one of Asia's top ski destinations.</p>
+      <ul class="season-highlights">
+        <li>World-class skiing and snowboarding in Gulmarg</li>
+        <li>Dal Lake partially frozen — surreal shikara rides</li>
+        <li>Lowest tourist numbers and prices</li>
+        <li>Chillai-Kalan — 40 coldest days of Kashmiri winter</li>
+      </ul>
+      <div class="season-temp"><strong>-10–10°C</strong> · For skiers and winter adventurers</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CUISINE ==================== -->
+<section class="cuisine reveal" id="cuisine">
+  <div class="section-label">Kashmiri Cuisine</div>
+  <h2 class="section-title">Flavours of the <em>valley</em></h2>
+  <div class="food-grid">
+    <div class="food-card">
+      <img src="https://images.unsplash.com/photo-1585937421612-70a008356c36?w=600&q=80" alt="Rogan Josh">
+      <div class="food-info">
+        <h3 class="food-name">Rogan Josh</h3>
+        <p class="food-desc">The signature Kashmiri lamb curry — slow-cooked with Kashmiri chillies, fennel, cardamom, and a crimson broth from Ratanjot root. Intensely aromatic.</p>
+      </div>
+    </div>
+    <div class="food-card">
+      <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=600&q=80" alt="Dum Aloo">
+      <div class="food-info">
+        <h3 class="food-name">Dum Aloo</h3>
+        <p class="food-desc">Baby potatoes pressure-fried and slow-cooked in a rich, spiced yoghurt sauce. A vegetarian staple of the Kashmiri Pandit kitchen.</p>
+      </div>
+    </div>
+    <div class="food-card">
+      <img src="https://images.unsplash.com/photo-1546833998-877b37c2e5c6?w=600&q=80" alt="Kahwa tea">
+      <div class="food-info">
+        <h3 class="food-name">Kahwa</h3>
+        <p class="food-desc">Green tea simmered with saffron strands, cardamom, cloves, and cinnamon, garnished with crushed almonds. Served from a samavar. The soul of Kashmir mornings.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== GALLERY ==================== -->
+<section class="gallery reveal" id="gallery">
+  <div class="section-label">Kashmir Through the Lens</div>
+  <h2 class="section-title">A <em>visual journey</em> through paradise</h2>
+  <div class="gallery-grid">
+    <div class="g-item">
+      <img src="https://images.unsplash.com/photo-1583417267826-aebc4d1542e1?w=800&q=80" alt="Dal Lake Srinagar">
+      <div class="g-item-ov"><span class="g-item-lbl">Dal Lake at Dawn</span></div>
+    </div>
+    <div class="g-item">
+      <img src="https://images.unsplash.com/photo-1634652609427-c044e7a7f7cc?w=800&q=80" alt="Gulmarg">
+      <div class="g-item-ov"><span class="g-item-lbl">Gulmarg Snow</span></div>
+    </div>
+    <div class="g-item">
+      <img src="https://images.unsplash.com/photo-1605640840605-14ac1855827b?w=800&q=80" alt="Spring Blossoms">
+      <div class="g-item-ov"><span class="g-item-lbl">Spring Blossoms</span></div>
+    </div>
+    <div class="g-item">
+      <img src="https://images.unsplash.com/photo-1626516010137-0c6f9d44cc04?w=800&q=80" alt="Pahalgam Valley">
+      <div class="g-item-ov"><span class="g-item-lbl">Pahalgam Valley</span></div>
+    </div>
+    <div class="g-item">
+      <img src="https://images.unsplash.com/photo-1591017403286-fd8493524e1e?w=800&q=80" alt="Saffron Fields Pampore">
+      <div class="g-item-ov"><span class="g-item-lbl">Saffron Fields, Pampore</span></div>
+    </div>
+    <div class="g-item">
+      <img src="https://images.unsplash.com/photo-1602537745501-0c52e5cbf6b5?w=800&q=80" alt="Sonamarg">
+      <div class="g-item-ov"><span class="g-item-lbl">Sonamarg Glacier</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== TIPS ==================== -->
+<section class="tips reveal" id="tips">
+  <div class="section-label">Practical Advice</div>
+  <h2 class="section-title"><em>Essential</em> travel tips</h2>
+  <div class="tips-grid">
+    <div class="tip-card"><div class="tip-number">01</div><div class="tip-title">Getting There</div><p class="tip-body">Srinagar International Airport (SXR) is well connected to Delhi, Mumbai, and other major cities. The Jammu–Srinagar NH-44 is a scenic road option — check conditions in winter.</p></div>
+    <div class="tip-card"><div class="tip-number">02</div><div class="tip-title">Local Transport</div><p class="tip-body">Auto-rickshaws and shared cabs are the backbone of Srinagar. For Gulmarg, Pahalgam, and Sonamarg, hire a private cab. Shikaras cost ₹300–600 per hour.</p></div>
+    <div class="tip-card"><div class="tip-number">03</div><div class="tip-title">What to Pack</div><p class="tip-body">Layers are key year-round. Even in July, evenings on the lake need a fleece. In winter, bring serious cold-weather gear. Always carry sunscreen — UV at altitude is intense.</p></div>
+    <div class="tip-card"><div class="tip-number">04</div><div class="tip-title">Shopping Wisely</div><p class="tip-body">Buy pashmina shawls, hand-knotted carpets, walnut wood carvings, and saffron from government emporia or certified shops to avoid counterfeit goods.</p></div>
+    <div class="tip-card"><div class="tip-number">05</div><div class="tip-title">Respect Local Culture</div><p class="tip-body">Dress modestly visiting mosques and shrines — shoulders and knees covered. Friday is the holy day. Ask before photographing people or religious ceremonies.</p></div>
+    <div class="tip-card"><div class="tip-number">06</div><div class="tip-title">Altitude & Health</div><p class="tip-body">Gulmarg (2,690m) and higher treks can cause altitude sickness. Ascend gradually, stay hydrated, avoid strenuous activity on your first day at altitude.</p></div>
+  </div>
+</section>
+
+<!-- ==================== CONTACT ==================== -->
+<section class="contact-section reveal" id="contact">
+  <div style="max-width:1160px;margin:0 auto;">
+    <div class="section-label">Get In Touch</div>
+    <h2 class="section-title" style="margin-bottom:1rem;">Plan Your Dream <em>Kashmir Trip</em></h2>
+  </div>
+  <div class="contact-inner">
+    <div class="contact-info reveal-left">
+      <p class="contact-intro">
+        Let <strong>Shahid Bilal</strong> — a born-and-raised Kashmiri — craft your perfect trip.
+        From a solo shikara morning to a 10-day family adventure across the valley,
+        every itinerary is personalised, every experience authentic.
+      </p>
+      <div class="contact-cards">
+        <div class="contact-card">
+          <div class="contact-card-icon">📞</div>
+          <div>
+            <div class="contact-card-label">Phone / WhatsApp</div>
+            <div class="contact-card-value">
+              <a href="tel:+917051695531">+91 70516 95531</a>
+            </div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">✉️</div>
+          <div>
+            <div class="contact-card-label">Email</div>
+            <div class="contact-card-value">
+              <a href="mailto:shahidbilal5086@gmail.com">shahidbilal5086@gmail.com</a>
+            </div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">📍</div>
+          <div>
+            <div class="contact-card-label">Based In</div>
+            <div class="contact-card-value">Pampore, Pulwama, Jammu &amp; Kashmir — 192121</div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">🕐</div>
+          <div>
+            <div class="contact-card-label">Response Time</div>
+            <div class="contact-card-value">Usually within 2–4 hours</div>
+          </div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">🌐</div>
+          <div>
+            <div class="contact-card-label">Languages</div>
+            <div class="contact-card-value">Kashmiri · Urdu · Hindi · English</div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-social-row">
+        <a href="https://wa.me/917051695531" class="social-btn" title="WhatsApp">💬</a>
+        <a href="tel:+917051695531" class="social-btn" title="Call">📱</a>
+        <a href="mailto:shahidbilal5086@gmail.com" class="social-btn" title="Email">📧</a>
+        <a href="#" class="social-btn" title="Instagram">📸</a>
+        <a href="#" class="social-btn" title="YouTube">▶️</a>
+      </div>
+      <!-- OWNER MINI BIO CARD -->
+      <div style="margin-top:2rem;background:var(--off);border:1px solid var(--border);border-radius:4px;padding:1.5rem;display:flex;gap:1.2rem;align-items:center;">
+        <img src="''' + photo_src + '''" alt="Shahid Bilal" style="width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:top center;border:2px solid var(--gold);flex-shrink:0;">
+        <div>
+          <div style="font-family:\'Cormorant Garamond\',serif;font-size:1.15rem;font-weight:600;color:var(--ink);">Shahid Bilal</div>
+          <div style="font-size:0.72rem;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;margin-top:0.2rem;">Kashmir Travel Expert · Pampore, J&K</div>
+          <div style="font-size:0.82rem;color:var(--muted);margin-top:0.4rem;line-height:1.5;">"I will show you the Kashmir that poets wrote about."</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal-right" data-d="2">
+      <div class="contact-form-box">
+        <h3>Plan My Kashmir Trip</h3>
+        <p class="form-sub">Fill in your details and Shahid will personally get back to you within a few hours to start planning your dream Kashmir adventure.</p>
+        <form id="contactForm" onsubmit="handleForm(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Your Name *</label>
+              <input type="text" placeholder="Full name" required>
+            </div>
+            <div class="form-group">
+              <label>Phone / WhatsApp *</label>
+              <input type="tel" placeholder="+91 XXXXX XXXXX" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" placeholder="your@email.com">
+            </div>
+            <div class="form-group">
+              <label>Travel Month *</label>
+              <select required>
+                <option value="">Select month...</option>
+                <option>March (Spring)</option>
+                <option>April (Spring — Tulips)</option>
+                <option>May (Late Spring)</option>
+                <option>June (Summer)</option>
+                <option>July (Peak Summer)</option>
+                <option>August (Summer)</option>
+                <option>September (Early Autumn)</option>
+                <option>October (Saffron Season)</option>
+                <option>November (Late Autumn)</option>
+                <option>December (Winter / Skiing)</option>
+                <option>January (Skiing)</option>
+                <option>February (Winter)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Number of Travellers</label>
+              <select>
+                <option>Solo Traveller</option>
+                <option>Couple (2)</option>
+                <option>Small Group (3–5)</option>
+                <option>Family (6–10)</option>
+                <option>Large Group (10+)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Trip Duration</label>
+              <select>
+                <option>3–4 Days (Short Break)</option>
+                <option>5–7 Days (Standard)</option>
+                <option>8–10 Days (Relaxed)</option>
+                <option>10+ Days (In-Depth)</option>
+                <option>Custom / Not Sure</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Interests & Must-Sees</label>
+            <textarea placeholder="Tell me what you dream of — Dal Lake houseboats, trekking, saffron fields, Wazwan dinner, skiing in Gulmarg... I will build your perfect trip around it."></textarea>
+          </div>
+          <button type="submit" class="form-submit">Send My Enquiry to Shahid →</button>
+          <p class="form-note">🔒 Your details are kept private. No spam, ever. Shahid personally reads every message.</p>
+        </form>
+        <div class="form-success" id="formSuccess">
+          <div class="form-success-icon">🏔️</div>
+          <h4>Shukria! Your enquiry is received.</h4>
+          <p>Shahid Bilal will personally reply to you within a few hours. Get ready — your Kashmir adventure is about to begin. <strong>+91 70516 95531</strong></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CTA ==================== -->
+<section class="cta reveal" id="cta">
+  <div class="cta-inner">
+    <div class="section-label">Begin Your Journey</div>
+    <h2 class="section-title">Ready to discover<br><em>heaven on earth?</em></h2>
+    <p>Kashmir has a way of changing those who visit. The mountains rearrange your sense of scale. The people redefine warmth. The beauty simply makes you quiet. Come ready to be surprised — and let Shahid show you the way.</p>
+    <div class="cta-actions">
+      <a href="#contact" class="btn-gold">Plan My Kashmir Trip</a>
+      <a href="tel:+917051695531" class="btn-pine">📞 Call Shahid Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">Kash<span>mir</span></div>
+      <p>A personal guide to Kashmir by Shahid Bilal — born and raised in the valley. Curated experiences, authentic encounters, and memories that last a lifetime.</p>
+      <div style="margin-top:1.2rem;display:flex;gap:0.8rem;">
+        <a href="https://wa.me/917051695531" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);border-radius:4px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:0.9rem;transition:background 0.2s;" onmouseover="this.style.background=\'rgba(255,255,255,0.15)\'" onmouseout="this.style.background=\'rgba(255,255,255,0.08)\'">💬</a>
+        <a href="tel:+917051695531" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);border-radius:4px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:0.9rem;transition:background 0.2s;" onmouseover="this.style.background=\'rgba(255,255,255,0.15)\'" onmouseout="this.style.background=\'rgba(255,255,255,0.08)\'">📱</a>
+        <a href="mailto:shahidbilal5086@gmail.com" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);border-radius:4px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:0.9rem;transition:background 0.2s;" onmouseover="this.style.background=\'rgba(255,255,255,0.15)\'" onmouseout="this.style.background=\'rgba(255,255,255,0.08)\'">📧</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Destinations</h4>
+      <ul>
+        <li><a href="#destinations">Dal Lake, Srinagar</a></li>
+        <li><a href="#destinations">Gulmarg</a></li>
+        <li><a href="#destinations">Pahalgam</a></li>
+        <li><a href="#destinations">Sonamarg</a></li>
+        <li><a href="#destinations">Mughal Gardens</a></li>
+        <li><a href="#destinations">Pampore (Saffron)</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Plan Your Trip</h4>
+      <ul>
+        <li><a href="#seasons">Best Time to Visit</a></li>
+        <li><a href="#experiences">Experiences</a></li>
+        <li><a href="#tips">Travel Tips</a></li>
+        <li><a href="#cuisine">Kashmir Cuisine</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Enquire Now</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact Shahid</h4>
+      <ul>
+        <li><a href="tel:+917051695531">📞 +91 70516 95531</a></li>
+        <li><a href="mailto:shahidbilal5086@gmail.com">✉️ shahidbilal5086@gmail.com</a></li>
+        <li><a href="https://wa.me/917051695531">💬 WhatsApp Chat</a></li>
+        <li><a href="#owner">📍 Pampore, Pulwama, J&K</a></li>
+        <li><a href="#contact">📋 Send Enquiry</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Kashmir Travel Guide by Shahid Bilal · Pampore, J&K · India</div>
+    <div class="footer-links">
+      <a href="#hero">Back to Top ↑</a>
+      <a href="#contact">Plan Trip</a>
+      <a href="tel:+917051695531">Call Now</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// NAV SCROLL
+const nav=document.getElementById("mainNav");
+window.addEventListener("scroll",()=>{
+  nav.classList.toggle("scrolled",window.scrollY>40);
+});
+
+// MOBILE MENU
+function toggleMob(){
+  const m=document.getElementById("mobMenu");
+  const h=document.getElementById("ham");
+  m.classList.toggle("open");
+  h.classList.toggle("open");
+  document.body.style.overflow=m.classList.contains("open")?"hidden":"";
+}
+function closeMob(){
+  const m=document.getElementById("mobMenu");
+  const h=document.getElementById("ham");
+  m.classList.remove("open");
+  h.classList.remove("open");
+  document.body.style.overflow="";
+}
+
+// SEASONS
+function showSeason(id,el){
+  document.querySelectorAll(".season-content").forEach(c=>c.classList.remove("active"));
+  document.querySelectorAll(".season-tab").forEach(t=>t.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  el.classList.add("active");
+}
+
+// REVEAL ON SCROLL
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add("visible");}
+  });
+},{threshold:0.1,rootMargin:"0px 0px -50px 0px"});
+document.querySelectorAll(".reveal,.reveal-left,.reveal-right").forEach(el=>io.observe(el));
+
+// LIVE KASHMIR TIME
+function updateClock(){
+  const now=new Date();
+  const kash=new Date(now.toLocaleString("en-US",{timeZone:"Asia/Kolkata"}));
+  const h=kash.getHours();
+  const m=String(kash.getMinutes()).padStart(2,"0");
+  const s=String(kash.getSeconds()).padStart(2,"0");
+  const ampm=h>=12?"PM":"AM";
+  const h12=h%12||12;
+  document.getElementById("liveTime").textContent=`${h12}:${m}:${s} ${ampm}`;
+  const days=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  const months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  document.getElementById("liveDate").textContent=`${days[kash.getDay()]}, ${kash.getDate()} ${months[kash.getMonth()]} · Kashmir IST`;
+}
+updateClock();
+setInterval(updateClock,1000);
+
+// CONTACT FORM
+function handleForm(e){
+  e.preventDefault();
+  const form=document.getElementById("contactForm");
+  const success=document.getElementById("formSuccess");
+  form.style.opacity="0";
+  form.style.transform="translateY(16px)";
+  form.style.transition="all 0.4s";
+  setTimeout(()=>{
+    form.style.display="none";
+    success.style.display="block";
+    success.style.animation="fadeIn 0.5s ease";
+  },400);
+}
+
+// SMOOTH SCROLL LINKS
+document.querySelectorAll("a[href^=\'#\']").forEach(a=>{
+  a.addEventListener("click",e=>{
+    const t=document.querySelector(a.getAttribute("href"));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:"smooth",block:"start"});}
+  });
+});
+</script>
+
+</body>
+</html>'''
